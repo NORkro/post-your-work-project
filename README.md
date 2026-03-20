@@ -51,4 +51,4 @@ The dataset used in the project has been provided by _Motivate_, a bike sharing 
 Special thanks to _Motivate_ and all the _contributors_ who help to improve the software over time.
 
 ## Created
-This project was created in March 2026 by **Norbert Kroth**, who is also the maintainer of the code.
+This project was created on March 19th, 2026 by **Norbert Kroth**, who is also the maintainer of the code.
