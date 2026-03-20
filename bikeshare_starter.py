@@ -132,6 +132,6 @@ def main():
         if restart.lower() != 'yes':
             break
 
-
+# Makes sure, that main () is only executed when directly started, and not if code is imported as a module in another script
 if __name__ == "__main__":
 	main()
