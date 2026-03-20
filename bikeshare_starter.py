@@ -83,13 +83,25 @@ def station_stats(df):
     print('\nCalculating The Most Popular Stations and Trip...\n')
     start_time = time.time()
 
-    # display most commonly used start station
+    # TO DO: display most commonly used start station and count
+    popular_start_station = df['Start Station'].mode()[0]
+    # print('Most Popular Start Station:', popular_start_station)
+    count = df['Start Station'].value_counts()[popular_start_station]
+    print(f'Most Popular Start Station: {popular_start_station}, Count: {count}')
 
 
-    # display most commonly used end station
+    # TO DO: display most commonly used end station and count
+    popular_end_station = df['End Station'].mode()[0]
+    # print('Most Popular End Station:', popular_end_station)
+    count = df['End Station'].value_counts()[popular_end_station]
+    print(f'Most Popular End Station: {popular_end_station}, Count: {count}')
 
 
-    # display most frequent combination of start station and end station trip
+    # TO DO: display most frequent combination of start station and end station trip and count
+    popular_combinations = df.groupby(['Start Station', 'End Station']).size().idxmax()
+    # print('Most Popular Combination of Start-End Station:', popular_combinations)
+    count = df.groupby(['Start Station', 'End Station']).size().max()
+    print(f'Most Popular Combination of Start-End Station: {popular_combinations}, Count: {count}')
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
