@@ -48,17 +48,30 @@ def load_data(city, month, day):
 def time_stats(df):
     """Displays statistics on the most frequent times of travel."""
 
-    print('\nCalculating The Most Frequent Times of Travel...\n')
+    months = ['january', 'february', 'march', 'april', 'may', 'june']
+
+    print('\nCalculating The Most Frequent Times of Travel ...\n')
     start_time = time.time()
 
-    # display the most common month
+    # TO DO: display the most common month and count
+    popular_month = int(df['month'].mode()[0])
+    # print('Most Popular Start Month: {}'.format(months[popular_month-1].capitalize()))
+    count = df['month'].value_counts()[popular_month]
+    month_name = months[popular_month - 1].capitalize()
+    print(f'Most Popular Start Month: {month_name}, Count: {count}')
 
+    # TO DO: display the most common day of week and count
+    popular_day = df['day_of_week'].mode()[0]
+    # print('Most Popular Start Day:', popular_day) 
+    count = df['day_of_week'].value_counts()[popular_day]
+    print(f'Most Popular Start Day: {popular_day}, Count: {count}')
 
-    # display the most common day of week
-
-
-    # display the most common start hour
-
+    # TO DO: display the most common start hour and count
+    df['hour'] = df['Start Time'].dt.hour
+    popular_hour = df['hour'].mode()[0]
+    # print('Most Popular Start Hour:', popular_hour)
+    count = df['hour'].value_counts()[popular_hour]
+    print(f'Most Popular Start Hour: {popular_hour}, Count: {count}')
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
